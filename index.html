@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entraînement à l'évaluation : Fractions</title>
+    <!-- Chargement de Tailwind CSS pour une mise en page fluide et responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Polices Inter et STIX Two Text pour un rendu mathématique soigné -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Configuration typographique générale */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        /* Police mathématique pour les expressions */
+        .math-expr {
+            font-family: 'STIX Two Text', 'Times New Roman', serif;
+            letter-spacing: 0.015em;
+        }
+
+        /* Rendu des fractions en CSS avec alignement vertical centré */
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 0.2rem;
+            font-size: 0.94em;
+            line-height: 1.08;
+        }
+
+        .fraction-num {
+            border-bottom: 1.5px solid currentColor;
+            padding: 0 0.32rem 2px 0.32rem;
+            text-align: center;
+        }
+
+        .fraction-den {
+            padding: 2px 0.32rem 0 0.32rem;
+            text-align: center;
+        }
+
+        /* Style des facteurs premiers barrés lors de la simplification */
+        .strike-factor {
+            text-decoration: line-through;
+            text-decoration-thickness: 1.7px;
+            text-decoration-color: #e11d48;
+            color: #94a3b8;
+        }
+
+        /* Grandes parenthèses adaptables autour des fractions */
+        .paren-group {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .paren-tall {
+            font-size: 1.85em;
+            font-weight: 300;
+            line-height: 1;
+            transform: scaleY(1.08);
+            margin: 0 1px;
+        }
+
+        /* Effet feuille de papier */
+        .worksheet-card {
+            background: #ffffff;
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Styles spécifiques pour l'impression papier */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .worksheet-card {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+            }
+            .exo-block, .calc-item {
+                break-inside: avoid;
+                border-color: #cbd5e1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen py-6 px-4 sm:py-10 sm:px-6">
+
+    <!-- Conteneur principal centré -->
+    <main class="max-w-4xl mx-auto">
+        
+        <!-- Feuille d'entraînement -->
+        <section class="worksheet-card rounded-2xl p-6 sm:p-10">
+            
+            <!-- En-tête de la feuille -->
+            <div class="border-b-2 border-slate-100 pb-5 mb-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+                <div>
+                    <span class="no-print inline-block px-2.5 py-0.5 text-xs font-semibold tracking-wider uppercase text-indigo-700 bg-indigo-50 rounded-full mb-2">
+                        Mathématiques • Préparation à l'évaluation
+                    </span>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900">
+                        Fiche d'entraînement — Fractions et enchaînements d'opérations
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-600 mt-1">
+                        Rédiger chaque exercice sur le cahier en détaillant toutes les étapes de calcul.
+                    </p>
+                </div>
+                <div class="no-print flex items-center gap-2.5 shrink-0">
+                    <span id="seed-badge" class="text-xs font-mono text-slate-400">
+                        Série #0000
+                    </span>
+                    <button id="btn-print" type="button" title="Imprimer la feuille"
+                        class="inline-flex items-center justify-center p-2 text-slate-600 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl shadow-sm transition-colors cursor-pointer"
+                        aria-label="Imprimer l'exercice">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Encart exemple modèle placé en haut de la feuille -->
+            <div class="mb-7 p-4 sm:p-5 bg-slate-50/90 rounded-xl border border-slate-200/80 text-xs sm:text-sm text-slate-700">
+                <p class="font-semibold text-slate-800 mb-3">Exemples modèles de rédaction :</p>
+                <div class="grid grid-cols-1 gap-3">
+                    <!-- Exemple Multiplication -->
+                    <div class="p-3 bg-white rounded-lg border border-slate-200/70">
+                        <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-indigo-600 mb-1.5">Multiplication</span>
+                        <div class="math-expr text-sm sm:text-base flex flex-wrap items-center gap-x-1.5 gap-y-1.5">
+                            <span class="fraction"><span class="fraction-num">6</span><span class="fraction-den">5</span></span>
+                            <span>×</span>
+                            <span class="fraction"><span class="fraction-num">15</span><span class="fraction-den">4</span></span>
+                            <span>=</span>
+                            <span class="fraction"><span class="fraction-num">6 × 15</span><span class="fraction-den">5 × 4</span></span>
+                            <span>=</span>
+                            <span class="fraction">
+                                <span class="fraction-num"><span class="strike-factor">2</span> × 3 × <span class="strike-factor">5</span> × 3</span>
+                                <span class="fraction-den"><span class="strike-factor">5</span> × <span class="strike-factor">2</span> × 2</span>
+                            </span>
+                            <span>=</span>
+                            <span class="fraction font-bold text-emerald-700"><span class="fraction-num">9</span><span class="fraction-den">2</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Exemple Division -->
+                    <div class="p-3 bg-white rounded-lg border border-slate-200/70">
+                        <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-indigo-600 mb-1.5">Division</span>
+                        <div class="math-expr text-sm sm:text-base flex flex-wrap items-center gap-x-1.5 gap-y-1.5">
+                            <span class="fraction"><span class="fraction-num">14</span><span class="fraction-den">9</span></span>
+                            <span>:</span>
+                            <span class="fraction"><span class="fraction-num">7</span><span class="fraction-den">6</span></span>
+                            <span>=</span>
+                            <span class="fraction"><span class="fraction-num">14</span><span class="fraction-den">9</span></span>
+                            <span>×</span>
+                            <span class="fraction"><span class="fraction-num">6</span><span class="fraction-den">7</span></span>
+                            <span>=</span>
+                            <span class="fraction"><span class="fraction-num">14 × 6</span><span class="fraction-den">9 × 7</span></span>
+                            <span>=</span>
+                            <span class="fraction">
+                                <span class="fraction-num">2 × <span class="strike-factor">7</span> × 2 × <span class="strike-factor">3</span></span>
+                                <span class="fraction-den"><span class="strike-factor">3</span> × 3 × <span class="strike-factor">7</span></span>
+                            </span>
+                            <span>=</span>
+                            <span class="fraction font-bold text-emerald-700"><span class="fraction-num">4</span><span class="fraction-den">3</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Exemple Addition -->
+                    <div class="p-3 bg-white rounded-lg border border-slate-200/70">
+                        <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-indigo-600 mb-1.5">Addition</span>
+                        <div class="math-expr text-sm sm:text-base flex flex-wrap items-center gap-x-1.5 gap-y-1.5">
+                            <span class="fraction"><span class="fraction-num">1</span><span class="fraction-den">6</span></span>
+                            <span>+</span>
+                            <span class="fraction"><span class="fraction-num">5</span><span class="fraction-den">9</span></span>
+                            <span>=</span>
+                            <span class="fraction"><span class="fraction-num">1 × <strong class="text-indigo-700">3</strong></span><span class="fraction-den">2 × 3 × <strong class="text-indigo-700">3</strong></span></span>
+                            <span>+</span>
+                            <span class="fraction"><span class="fraction-num">5 × <strong class="text-indigo-700">2</strong></span><span class="fraction-den">3 × 3 × <strong class="text-indigo-700">2</strong></span></span>
+                            <span>=</span>
+                            <span class="fraction"><span class="fraction-num">3 + 10</span><span class="fraction-den">18</span></span>
+                            <span>=</span>
+                            <span class="fraction font-bold text-emerald-700"><span class="fraction-num">13</span><span class="fraction-den">18</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenu des 3 exercices -->
+            <div class="space-y-8">
+                
+                <!-- EXERCICE 1 (issu de l'exo 1 du DS : 4 opérations de base) -->
+                <article class="exo-block">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-1 text-xs font-bold uppercase tracking-wide rounded-lg bg-indigo-600 text-white">
+                                Exercice 1
+                            </span>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-800">
+                                Opérations sur les fractions
+                            </h2>
+                        </div>
+                        <div class="no-print flex items-center gap-2">
+                            <button id="btn-new-1" type="button"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                </svg>
+                                Nouvel énoncé
+                            </button>
+                            <button id="btn-corr-1" type="button"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                                <span id="text-corr-1">Correction</span>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-600 mb-4">
+                        Calculer en faisant apparaître les étapes de calcul. Donner le résultat sous forme irréductible.
+                    </p>
+                    <div id="exo1-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+                        <!-- Généré dynamiquement -->
+                    </div>
+                    <!-- Correction locale Exercice 1 -->
+                    <div id="corr-block-1" class="hidden mt-4 pt-4 border-t border-dashed border-emerald-200">
+                        <div class="flex items-center gap-2 mb-2.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-800">Correction — Exercice 1</h3>
+                        </div>
+                        <div id="corr-exo1-container" class="space-y-2.5">
+                            <!-- Généré dynamiquement -->
+                        </div>
+                    </div>
+                </article>
+
+                <!-- EXERCICE 2 (issu de l'exo 3 du DS : problème avec fraction d'une quantité) -->
+                <article class="exo-block pt-6 border-t border-slate-100">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-1 text-xs font-bold uppercase tracking-wide rounded-lg bg-indigo-600 text-white">
+                                Exercice 2
+                            </span>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-800">
+                                Problème — Fraction d'une quantité
+                            </h2>
+                        </div>
+                        <div class="no-print flex items-center gap-2">
+                            <button id="btn-new-2" type="button"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                </svg>
+                                Nouvel énoncé
+                            </button>
+                            <button id="btn-corr-2" type="button"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                                <span id="text-corr-2">Correction</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="exo2-container" class="p-4 sm:p-5 rounded-xl bg-slate-50/80 border border-slate-200/90 text-sm sm:text-base text-slate-800 leading-relaxed">
+                        <!-- Généré dynamiquement -->
+                    </div>
+                    <!-- Correction locale Exercice 2 -->
+                    <div id="corr-block-2" class="hidden mt-4 pt-4 border-t border-dashed border-emerald-200">
+                        <div class="flex items-center gap-2 mb-2.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-800">Correction — Exercice 2</h3>
+                        </div>
+                        <div id="corr-exo2-container" class="p-4 sm:p-5 rounded-xl bg-emerald-50/40 border border-emerald-200/80 text-sm sm:text-base text-slate-800 space-y-2">
+                            <!-- Généré dynamiquement -->
+                        </div>
+                    </div>
+                </article>
+
+                <!-- EXERCICE 3 (issu de l'exo 4 du DS : priorités opératoires A et B avec parenthèses) -->
+                <article class="exo-block pt-6 border-t border-slate-100">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-1 text-xs font-bold uppercase tracking-wide rounded-lg bg-indigo-600 text-white">
+                                Exercice 3
+                            </span>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-800">
+                                Enchaînements d'opérations et priorités
+                            </h2>
+                        </div>
+                        <div class="no-print flex items-center gap-2">
+                            <button id="btn-new-3" type="button"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                </svg>
+                                Nouvel énoncé
+                            </button>
+                            <button id="btn-corr-3" type="button"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                                <span id="text-corr-3">Correction</span>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-600 mb-4">
+                        Calculer en donnant le résultat sous forme irréductible. Faire apparaître toutes les étapes de calcul.
+                    </p>
+                    <div id="exo3-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+                        <!-- Généré dynamiquement -->
+                    </div>
+                    <!-- Correction locale Exercice 3 -->
+                    <div id="corr-block-3" class="hidden mt-4 pt-4 border-t border-dashed border-emerald-200">
+                        <div class="flex items-center gap-2 mb-2.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-800">Correction — Exercice 3</h3>
+                        </div>
+                        <div id="corr-exo3-container" class="space-y-3">
+                            <!-- Généré dynamiquement -->
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Pied de page discret -->
+        <footer class="no-print mt-6 text-center text-xs text-slate-400">
+            Rédigez vos calculs sur votre cahier avant d'afficher la correction.
+        </footer>
+
+    </main>
+
+    <script>
+        /**
+         * Moteur de calcul rationnel exact et générateur d'exercices sur les fractions
+         * Reproduit fidèlement la structure pédagogique des exercices 1, 3 et 4 du DS4
+         */
+        (function () {
+            const exo1Container = document.getElementById('exo1-container');
+            const exo2Container = document.getElementById('exo2-container');
+            const exo3Container = document.getElementById('exo3-container');
+            const corrExo1Container = document.getElementById('corr-exo1-container');
+            const corrExo2Container = document.getElementById('corr-exo2-container');
+            const corrExo3Container = document.getElementById('corr-exo3-container');
+
+            const corrBlocks = {
+                1: document.getElementById('corr-block-1'),
+                2: document.getElementById('corr-block-2'),
+                3: document.getElementById('corr-block-3')
+            };
+            const corrTexts = {
+                1: document.getElementById('text-corr-1'),
+                2: document.getElementById('text-corr-2'),
+                3: document.getElementById('text-corr-3')
+            };
+
+            const btnPrint = document.getElementById('btn-print');
+            const seedBadge = document.getElementById('seed-badge');
+
+            const corrVisible = { 1: false, 2: false, 3: false };
+            const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+            function randomInt(min, max) {
+                return Math.floor(Math.random() * (max - min + 1)) + min;
+            }
+
+            function pickRandom(arr) {
+                return arr[randomInt(0, arr.length - 1)];
+            }
+
+            function gcd(a, b) {
+                a = Math.abs(a);
+                b = Math.abs(b);
+                while (b !== 0) {
+                    const t = b;
+                    b = a % b;
+                    a = t;
+                }
+                return a || 1;
+            }
+
+            function lcm(a, b) {
+                return Math.abs(a * b) / gcd(a, b);
+            }
+
+            /**
+             * Crée une fraction irréductible { n, d } avec d > 0
+             */
+            function makeFrac(n, d = 1) {
+                if (d < 0) {
+                    n = -n;
+                    d = -d;
+                }
+                if (n === 0) return { n: 0, d: 1 };
+                const g = gcd(n, d);
+                return { n: n / g, d: d / g };
+            }
+
+            function addFrac(f1, f2) {
+                return makeFrac(f1.n * f2.d + f2.n * f1.d, f1.d * f2.d);
+            }
+
+            function subFrac(f1, f2) {
+                return makeFrac(f1.n * f2.d - f2.n * f1.d, f1.d * f2.d);
+            }
+
+            function mulFrac(f1, f2) {
+                return makeFrac(f1.n * f2.n, f1.d * f2.d);
+            }
+
+            function divFrac(f1, f2) {
+                return makeFrac(f1.n * f2.d, f1.d * f2.n);
+            }
+
+            /**
+             * Retourne la liste ordonnée des facteurs premiers d'un entier >= 2
+             * Exemple : 12 -> [2, 2, 3], 1 -> [1]
+             */
+            function primeFactors(n) {
+                n = Math.abs(n);
+                if (n <= 1) return [n];
+                const factors = [];
+                let d = 2;
+                while (d * d <= n) {
+                    while (n % d === 0) {
+                        factors.push(d);
+                        n = Math.floor(n / d);
+                    }
+                    d++;
+                }
+                if (n > 1) factors.push(n);
+                return factors;
+            }
+
+            /**
+             * Rendu HTML de la décomposition en facteurs premiers (ex: "2 × 2 × 3")
+             */
+            function renderPrimeProductHTML(n) {
+                const sign = n < 0 ? '-' : '';
+                const absN = Math.abs(n);
+                if (absN <= 1) return `${sign}${absN}`;
+                return sign + primeFactors(absN).join(' × ');
+            }
+
+            /**
+             * Génère une étape de simplification d'une fraction num/den par décomposition
+             * en produit de facteurs premiers avec facteurs communs barrés.
+             * Retourne une chaîne vide si la fraction est déjà irréductible ou égale à 0.
+             */
+            function renderFractionSimplificationSteps(num, den) {
+                if (num === 0) {
+                    return `<span>=</span><span class="font-bold text-emerald-700">0</span>`;
+                }
+                const sign = num < 0 ? '-' : '';
+                const absNum = Math.abs(num);
+                const g = gcd(absNum, den);
+                const res = makeFrac(num, den);
+
+                // Si déjà irréductible (PGCD = 1), pas besoin d'étape de simplification
+                if (g === 1) {
+                    return '';
+                }
+
+                const numF = primeFactors(absNum);
+                const denF = primeFactors(den);
+
+                // Repérage des facteurs communs à barrer un par un
+                const denUsed = new Array(denF.length).fill(false);
+                const numStruck = numF.map(f => {
+                    const idx = denF.findIndex((df, i) => !denUsed[i] && df === f);
+                    if (idx !== -1) {
+                        denUsed[idx] = true;
+                        return `<span class="strike-factor">${f}</span>`;
+                    }
+                    return `${f}`;
+                });
+                const denStruck = denF.map((f, i) =>
+                    denUsed[i] ? `<span class="strike-factor">${f}</span>` : `${f}`
+                );
+
+                // Si tous les facteurs du numérateur ou du dénominateur sont barrés, on fait apparaître le "× 1"
+                const allNumStruck = numF.every((_, i) => numStruck[i].includes('strike-factor'));
+                const allDenStruck = denUsed.every(Boolean);
+
+                const numDecompHTML = `${sign}${numStruck.join(' × ')}${allNumStruck ? ' × 1' : ''}`;
+                const denDecompHTML = `${denStruck.join(' × ')}${allDenStruck ? ' × 1' : ''}`;
+
+                return `
+                    <span>=</span>
+                    <span class="inline-flex items-center text-slate-600">${renderFracHTML(numDecompHTML, denDecompHTML)}</span>
+                    <span>=</span>
+                    <span class="inline-flex items-center font-bold text-emerald-700">${renderFracObjHTML(res)}</span>
+                `;
+            }
+
+            /**
+             * Rendu complet d'une multiplication f1 × f2 selon la méthode de classe :
+             * (a × b) / (c × d) = (décomposition en facteurs premiers avec barres) = résultat irréductible
+             */
+            function renderMultiplicationMethodSteps(f1, f2) {
+                const rawNum = f1.n * f2.n;
+                const rawDen = f1.d * f2.d;
+                const res = makeFrac(rawNum, rawDen);
+
+                if (rawNum === 0) {
+                    return `
+                        <span class="inline-flex items-center text-slate-600">${renderFracHTML(`${f1.n} × ${f2.n}`, `${f1.d} × ${f2.d}`)}</span>
+                        <span>=</span>
+                        <span class="font-bold text-emerald-700">0</span>
+                    `;
+                }
+
+                const sign = rawNum < 0 ? '-' : '';
+                const absN1 = Math.abs(f1.n);
+                const absN2 = Math.abs(f2.n);
+
+                const numF = [...primeFactors(absN1), ...primeFactors(absN2)].filter(x => x !== 1);
+                const denF = [...primeFactors(f1.d), ...primeFactors(f2.d)].filter(x => x !== 1);
+
+                if (numF.length === 0) numF.push(1);
+                if (denF.length === 0) denF.push(1);
+
+                const denUsed = new Array(denF.length).fill(false);
+                const numStruck = numF.map(f => {
+                    if (f === 1) return '1';
+                    const idx = denF.findIndex((df, i) => !denUsed[i] && df === f);
+                    if (idx !== -1) {
+                        denUsed[idx] = true;
+                        return `<span class="strike-factor">${f}</span>`;
+                    }
+                    return `${f}`;
+                });
+                const denStruck = denF.map((f, i) =>
+                    denUsed[i] ? `<span class="strike-factor">${f}</span>` : `${f}`
+                );
+
+                const allNumStruck = numF.every((_, i) => numStruck[i].includes('strike-factor'));
+                const allDenStruck = denUsed.every(Boolean);
+
+                const numDecompHTML = `${sign}${numStruck.join(' × ')}${allNumStruck ? ' × 1' : ''}`;
+                const denDecompHTML = `${denStruck.join(' × ')}${allDenStruck ? ' × 1' : ''}`;
+
+                return `
+                    <span class="inline-flex items-center text-slate-600">${renderFracHTML(`${f1.n} × ${f2.n}`, `${f1.d} × ${f2.d}`)}</span>
+                    <span>=</span>
+                    <span class="inline-flex items-center text-slate-600">${renderFracHTML(numDecompHTML, denDecompHTML)}</span>
+                    <span>=</span>
+                    <span class="inline-flex items-center font-bold text-emerald-700">${renderFracObjHTML(res)}</span>
+                `;
+            }
+
+            /**
+             * Rendu complet d'une addition ou soustraction f1 ± f2 selon la méthode de classe :
+             * 1. Décomposition en facteurs premiers des dénominateurs
+             * 2. Complétion par les facteurs manquants pour obtenir le même dénominateur (PPCM)
+             * 3. Écriture sous la forme (a ± b) / c
+             * 4. Calcul au numérateur puis simplification éventuelle via facteurs premiers
+             */
+            function renderAddSubMethodSteps(f1, opSymbol, f2) {
+                const res = opSymbol === '+' ? addFrac(f1, f2) : subFrac(f1, f2);
+
+                // Cas particulier où l'un des dénominateurs vaut 1 (entier + fraction)
+                if (f1.d === 1 || f2.d === 1) {
+                    const commonDen = lcm(f1.d, f2.d);
+                    const m1 = commonDen / f1.d;
+                    const m2 = commonDen / f2.d;
+
+                    const num1Disp = m1 === 1 ? `${f1.n}` : `${f1.n} × ${renderPrimeProductHTML(m1)}`;
+                    const den1Disp = m1 === 1 ? `${f1.d}` : `1 × ${renderPrimeProductHTML(m1)}`;
+                    const num2Disp = m2 === 1 ? `${f2.n}` : `${f2.n} × ${renderPrimeProductHTML(m2)}`;
+                    const den2Disp = m2 === 1 ? `${f2.d}` : `1 × ${renderPrimeProductHTML(m2)}`;
+
+                    const newN1 = f1.n * m1;
+                    const newN2 = f2.n * m2;
+                    const combinedNum = opSymbol === '+' ? newN1 + newN2 : newN1 - newN2;
+                    const isAlreadyIrreducible = gcd(Math.abs(combinedNum), commonDen) === 1 && combinedNum !== 0;
+
+                    return `
+                        <span class="inline-flex items-center text-slate-600">${renderFracHTML(num1Disp, den1Disp)} ${opSymbol} ${renderFracHTML(num2Disp, den2Disp)}</span>
+                        <span>=</span>
+                        <span class="inline-flex items-center text-slate-600">${renderFracHTML(`${newN1} ${opSymbol} ${newN2}`, commonDen)}</span>
+                        <span>=</span>
+                        <span class="inline-flex items-center ${isAlreadyIrreducible ? 'font-bold text-emerald-700' : 'text-slate-600'}">${renderFracHTML(combinedNum, commonDen)}</span>
+                        ${renderFractionSimplificationSteps(combinedNum, commonDen)}
+                    `;
+                }
+
+                // Cas général : deux fractions de dénominateurs >= 2
+                const commonDen = lcm(f1.d, f2.d);
+                const m1 = commonDen / f1.d;
+                const m2 = commonDen / f2.d;
+
+                const d1FactorsStr = renderPrimeProductHTML(f1.d);
+                const d2FactorsStr = renderPrimeProductHTML(f2.d);
+
+                // Étape 1 : décomposition en facteurs premiers de chaque dénominateur
+                const stepDecompDen = `${renderFracHTML(f1.n, d1FactorsStr)} ${opSymbol} ${renderFracHTML(f2.n, d2FactorsStr)}`;
+
+                // Étape 2 : complétion par les facteurs manquants (en gras/coloré pour bien les voir)
+                const missing1Str = m1 > 1 ? ` × <strong class="text-indigo-700 font-semibold">${renderPrimeProductHTML(m1)}</strong>` : '';
+                const missing2Str = m2 > 1 ? ` × <strong class="text-indigo-700 font-semibold">${renderPrimeProductHTML(m2)}</strong>` : '';
+                const stepComplete = `${renderFracHTML(`${f1.n}${missing1Str}`, `${d1FactorsStr}${missing1Str}`)} ${opSymbol} ${renderFracHTML(`${f2.n}${missing2Str}`, `${d2FactorsStr}${missing2Str}`)}`;
+
+                // Étape 3 : écriture sous la forme (a ± b) / c
+                const newN1 = f1.n * m1;
+                const newN2 = f2.n * m2;
+                const stepCombined = renderFracHTML(`${newN1} ${opSymbol} ${newN2}`, commonDen);
+
+                // Étape 4 : résultat du numérateur sur le dénominateur commun
+                const combinedNum = opSymbol === '+' ? newN1 + newN2 : newN1 - newN2;
+                const isAlreadyIrreducible = gcd(Math.abs(combinedNum), commonDen) === 1 && combinedNum !== 0;
+                const stepRawResult = renderFracHTML(combinedNum, commonDen);
+
+                return `
+                    <span class="inline-flex items-center text-slate-600">${stepDecompDen}</span>
+                    <span>=</span>
+                    <span class="inline-flex items-center text-slate-600">${stepComplete}</span>
+                    <span>=</span>
+                    <span class="inline-flex items-center text-slate-600">${stepCombined}</span>
+                    <span>=</span>
+                    <span class="inline-flex items-center ${isAlreadyIrreducible ? 'font-bold text-emerald-700' : 'text-slate-600'}">${stepRawResult}</span>
+                    ${renderFractionSimplificationSteps(combinedNum, commonDen)}
+                `;
+            }
+
+            /* =====================================================================
+               2. RENDU HTML DES FRACTIONS ET EXPRESSIONS
+               ===================================================================== */
+
+            function renderFracHTML(n, d) {
+                if (d === 1) {
+                    return `<span class="inline-flex items-center">${n}</span>`;
+                }
+                return `
+                    <span class="fraction">
+                        <span class="fraction-num">${n}</span>
+                        <span class="fraction-den">${d}</span>
+                    </span>
+                `;
+            }
+
+            function renderFracObjHTML(f) {
+                return renderFracHTML(f.n, f.d);
+            }
+
+            function formatFrenchDecimal(num) {
+                // Évite les erreurs d'arrondi flottant (ex: 10.200000000000001)
+                const clean = Math.round(num * 10000) / 10000;
+                return clean.toString().replace('.', ',');
+            }
+
+            /* =====================================================================
+               3. GÉNÉRATION DE L'EXERCICE 1 (4 CALCULS SUR LE MODÈLE DU DS)
+                  - Calcul 1 : Multiplication simplifiable (ex: 25/21 × 14/15)
+                  - Calcul 2 : Division de deux fractions (ex: 14/9 : 7/5)
+                  - Calcul 3 : Soustraction avec dénominateurs multiples communs et signe -
+                  - Calcul 4 : Addition d'un entier et d'une fraction (ex: 4 + 7/3)
+               ===================================================================== */
+
+            function generateExercise1() {
+                // --- Calcul 1 : Multiplication (a/b × c/d) avec décomposition en facteurs premiers ---
+                const k1 = pickRandom([2, 3, 4, 5, 7]);
+                const k2 = pickRandom([2, 3, 5, 6, 7].filter(x => x !== k1));
+                let p1, q1, p2, q2;
+                do {
+                    p1 = randomInt(2, 7);
+                    q2 = randomInt(2, 7);
+                } while (gcd(p1, q2) !== 1);
+                do {
+                    p2 = randomInt(2, 7);
+                    q1 = randomInt(2, 7);
+                } while (gcd(p2, q1) !== 1);
+
+                const f1a = { n: p1 * k1, d: q1 * k2 };
+                const f1b = { n: p2 * k2, d: q2 * k1 };
+
+                const expr1 = `${renderFracObjHTML(f1a)} × ${renderFracObjHTML(f1b)}`;
+                const corr1 = renderMultiplicationMethodSteps(f1a, f1b);
+
+                // --- Calcul 2 : Division (a/b : c/d) -> multiplication par l'inverse puis facteurs premiers ---
+                const dCommon = pickRandom([2, 3, 4, 5, 7]);
+                let a2, b2, c2, d2;
+                do {
+                    a2 = randomInt(2, 6) * dCommon;
+                    c2 = randomInt(2, 6) * dCommon;
+                } while (a2 === c2);
+                do {
+                    b2 = randomInt(3, 11);
+                    d2 = randomInt(2, 9);
+                } while (gcd(a2, b2) !== 1 || gcd(c2, d2) !== 1 || b2 === d2);
+
+                const f2a = { n: a2, d: b2 };
+                const f2b = { n: c2, d: d2 };
+                const f2bInv = { n: d2, d: c2 };
+
+                const expr2 = `${renderFracObjHTML(f2a)} : ${renderFracObjHTML(f2b)}`;
+                const corr2 = `
+                    <span class="inline-flex items-center text-slate-600">${renderFracObjHTML(f2a)} × ${renderFracObjHTML(f2bInv)}</span>
+                    <span>=</span>
+                    ${renderMultiplicationMethodSteps(f2a, f2bInv)}
+                `;
+
+                // --- Calcul 3 : Soustraction avec dénominateurs proches (décomposition -> facteurs manquants -> PPCM) ---
+                const denomPairs = [
+                    [12, 15], [6, 9], [8, 12], [9, 12], [10, 15], [14, 21], [6, 15], [8, 20]
+                ];
+                const [den3a, den3b] = pickRandom(denomPairs);
+                let num3a, num3b;
+                do {
+                    num3a = randomInt(1, den3a - 1);
+                } while (gcd(num3a, den3a) !== 1);
+                do {
+                    num3b = randomInt(1, den3b - 1);
+                } while (gcd(num3b, den3b) !== 1);
+
+                const f3a = { n: num3a, d: den3a };
+                const f3b = { n: num3b, d: den3b };
+
+                const expr3 = `${renderFracObjHTML(f3a)} − ${renderFracHTML(-num3b, den3b)}`;
+                const corr3 = `
+                    <span class="inline-flex items-center text-slate-600">${renderFracObjHTML(f3a)} + ${renderFracObjHTML(f3b)}</span>
+                    <span>=</span>
+                    ${renderAddSubMethodSteps(f3a, '+', f3b)}
+                `;
+
+                // --- Calcul 4 : Entier ± Fraction ---
+                const int4 = randomInt(2, 7);
+                const den4 = pickRandom([4, 6, 8, 9, 10, 12]);
+                let num4;
+                do {
+                    num4 = randomInt(2, 13);
+                } while (gcd(num4, den4) !== 1);
+
+                const isAddition4 = Math.random() < 0.65;
+                const opSymbol4 = isAddition4 ? '+' : '−';
+                const f4a = { n: int4, d: 1 };
+                const f4b = { n: num4, d: den4 };
+
+                const expr4 = `${int4} ${opSymbol4} ${renderFracObjHTML(f4b)}`;
+                const corr4 = renderAddSubMethodSteps(f4a, opSymbol4, f4b);
+
+                return [
+                    { label: '1)', expr: expr1, corr: corr1 },
+                    { label: '2)', expr: expr2, corr: corr2 },
+                    { label: '3)', expr: expr3, corr: corr3 },
+                    { label: '4)', expr: expr4, corr: corr4 }
+                ];
+            }
+
+            /* =====================================================================
+               4. GÉNÉRATION DE L'EXERCICE 2 (PROBLÈME FRACTION D'UNE QUANTITÉ)
+                  Calqué sur l'exercice 3 du DS (ex: 3/25 de 85 millions de tonnes)
+               ===================================================================== */
+
+            function generateExercise2() {
+                const scenarios = [
+                    {
+                        den: 25,
+                        numPool: [3, 4, 6, 7, 8, 9, 11],
+                        totalPool: [65, 75, 85, 95, 115],
+                        textTemplate: (total, num, den) =>
+                            `En 2024, un pays importait environ <strong>${total} millions de tonnes</strong> de pétrole brut. <span class="math-expr text-lg mx-0.5">${renderFracHTML(num, den)}</span> des importations provenaient d'un même fournisseur. Calculer la masse de pétrole importée de ce pays.`,
+                        unit: 'millions de tonnes',
+                        conclusionTemplate: (resStr) => `La masse de pétrole importée de ce pays est de <strong>${resStr} millions de tonnes</strong>.`
+                    },
+                    {
+                        den: 20,
+                        numPool: [3, 7, 9, 11, 13],
+                        totalPool: [60, 80, 120, 140, 180],
+                        textTemplate: (total, num, den) =>
+                            `Un réservoir d'eau de pluie a une capacité maximale de <strong>${total} litres</strong>. Après une averse, il est rempli aux <span class="math-expr text-lg mx-0.5">${renderFracHTML(num, den)}</span> de sa capacité. Calculer le volume d'eau contenu dans ce réservoir.`,
+                        unit: 'litres',
+                        conclusionTemplate: (resStr) => `Le réservoir contient <strong>${resStr} litres</strong> d'eau.`
+                    },
+                    {
+                        den: 15,
+                        numPool: [2, 4, 7, 8, 11],
+                        totalPool: [45, 60, 75, 90, 120],
+                        textTemplate: (total, num, den) =>
+                            `Un collège compte <strong>${total} élèves</strong> demi-pensionnaires. <span class="math-expr text-lg mx-0.5">${renderFracHTML(num, den)}</span> de ces élèves sont inscrits à l'association sportive. Calculer le nombre d'élèves demi-pensionnaires inscrits à l'association sportive.`,
+                        unit: 'élèves',
+                        conclusionTemplate: (resStr) => `Il y a <strong>${resStr} élèves</strong> demi-pensionnaires inscrits à l'association sportive.`
+                    },
+                    {
+                        den: 25,
+                        numPool: [4, 6, 8, 9, 12],
+                        totalPool: [150, 200, 250, 300, 350],
+                        textTemplate: (total, num, den) =>
+                            `Une course cycliste a une longueur totale de <strong>${total} km</strong>. Les coureurs ont déjà parcouru les <span class="math-expr text-lg mx-0.5">${renderFracHTML(num, den)}</span> du trajet. Calculer la distance déjà parcourue.`,
+                        unit: 'km',
+                        conclusionTemplate: (resStr) => `Les coureurs ont déjà parcouru <strong>${resStr} km</strong>.`
+                    }
+                ];
+
+                const sc = pickRandom(scenarios);
+                const num = pickRandom(sc.numPool);
+                const total = pickRandom(sc.totalPool);
+                const exactValue = (num * total) / sc.den;
+                const formattedResult = formatFrenchDecimal(exactValue);
+
+                const statementHTML = sc.textTemplate(total, num, sc.den);
+
+                // Application de la méthode de classe (facteurs premiers + barres) pour (num × total) / den
+                const fracProblemSteps = renderMultiplicationMethodSteps(
+                    { n: num, d: sc.den },
+                    { n: total, d: 1 }
+                );
+
+                const correctionHTML = `
+                    <p class="text-slate-700">Prendre une fraction d'une quantité revient à multiplier cette fraction par la quantité :</p>
+                    <div class="math-expr text-base sm:text-lg text-slate-800 flex flex-wrap items-center gap-x-2 gap-y-2 py-1">
+                        <span class="inline-flex items-center">${renderFracHTML(num, sc.den)} × ${total}</span>
+                        <span>=</span>
+                        ${fracProblemSteps}
+                    </div>
+                    <p class="text-slate-800">${sc.conclusionTemplate(formattedResult)}</p>
+                `;
+
+                return { statementHTML, correctionHTML };
+            }
+
+            /* =====================================================================
+               5. GÉNÉRATION DE L'EXERCICE 3 (EXPRESSIONS A ET B AVEC PARENTHÈSES)
+                  Résolution calcul prioritaire par calcul prioritaire pour une lisibilité parfaite
+               ===================================================================== */
+
+            function generateExercise3() {
+                // On choisit 4 dénominateurs composés ou variés pour illustrer la méthode des facteurs premiers
+                const denomSet = [
+                    [4, 6, 9, 8],
+                    [6, 4, 10, 15],
+                    [8, 6, 12, 9],
+                    [9, 4, 6, 12],
+                    [6, 10, 15, 8],
+                    [4, 9, 6, 10]
+                ];
+                const [d1, d2, d3, d4] = pickRandom(denomSet);
+
+                function pickCoprimeNum(den, min, max) {
+                    let n;
+                    do {
+                        n = randomInt(min, max);
+                    } while (gcd(n, den) !== 1);
+                    return n;
+                }
+
+                const f1 = makeFrac(pickCoprimeNum(d1, 2, d1 + 3), d1);
+                const f2 = makeFrac(pickCoprimeNum(d2, 3, d2 * 2 + 2), d2);
+                const f3 = makeFrac(pickCoprimeNum(d3, 1, d3 + 2), d3);
+                const f4 = makeFrac(pickCoprimeNum(d4, 2, d4 * 2 + 1), d4);
+
+                const opInner = Math.random() < 0.7 ? '−' : '+';
+                const applyInnerOp = (x, y) => (opInner === '−' ? subFrac(x, y) : addFrac(x, y));
+
+                // --- Expression A = (f1 × f2 ± f3) : f4 ---
+                const exprA = `
+                    <span class="paren-group">
+                        <span class="paren-tall">(</span>
+                        ${renderFracObjHTML(f1)} × ${renderFracObjHTML(f2)} ${opInner} ${renderFracObjHTML(f3)}
+                        <span class="paren-tall">)</span>
+                    </span> : ${renderFracObjHTML(f4)}
+                `;
+
+                const prodA = mulFrac(f1, f2);
+                const parenValA = applyInnerOp(prodA, f3);
+                const f4Inv = { n: f4.d, d: f4.n };
+                const resA = divFrac(parenValA, f4);
+
+                const prodASteps = renderMultiplicationMethodSteps(f1, f2);
+                const addSubASteps = renderAddSubMethodSteps(prodA, opInner, f3);
+                const divASteps = renderMultiplicationMethodSteps(parenValA, f4Inv);
+
+                const corrA = `
+                    <div class="space-y-3">
+                        <div class="math-expr text-base sm:text-lg text-slate-900 flex flex-wrap items-center gap-x-2">
+                            <span class="font-bold">A =</span>
+                            <span class="inline-flex items-center">${exprA}</span>
+                        </div>
+
+                        <div class="pl-3 sm:pl-4 border-l-2 border-emerald-300 space-y-2.5 text-sm sm:text-base">
+                            <div class="bg-white/85 rounded-lg p-2.5 border border-emerald-100">
+                                <p class="text-xs font-semibold uppercase tracking-wide text-emerald-800 mb-1">1. Multiplication prioritaire dans la parenthèse :</p>
+                                <div class="math-expr text-base text-slate-800 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                                    <span class="inline-flex items-center">${renderFracObjHTML(f1)} × ${renderFracObjHTML(f2)}</span>
+                                    <span>=</span>
+                                    ${prodASteps}
+                                </div>
+                            </div>
+
+                            <div class="bg-white/85 rounded-lg p-2.5 border border-emerald-100">
+                                <p class="text-xs font-semibold uppercase tracking-wide text-emerald-800 mb-1">2. Fin du calcul dans la parenthèse :</p>
+                                <div class="math-expr text-base text-slate-800 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                                    <span class="inline-flex items-center">${renderFracObjHTML(prodA)} ${opInner} ${renderFracObjHTML(f3)}</span>
+                                    <span>=</span>
+                                    ${addSubASteps}
+                                </div>
+                            </div>
+
+                            <div class="bg-white/85 rounded-lg p-2.5 border border-emerald-100">
+                                <p class="text-xs font-semibold uppercase tracking-wide text-emerald-800 mb-1">3. Division finale (multiplication par l'inverse) :</p>
+                                <div class="math-expr text-base text-slate-800 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                                    <span class="inline-flex items-center">${renderFracObjHTML(parenValA)} : ${renderFracObjHTML(f4)}</span>
+                                    <span>=</span>
+                                    <span class="inline-flex items-center text-slate-600">${renderFracObjHTML(parenValA)} × ${renderFracObjHTML(f4Inv)}</span>
+                                    <span>=</span>
+                                    ${divASteps}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="math-expr text-base sm:text-lg text-slate-900 flex flex-wrap items-center gap-x-2 pt-0.5">
+                            <span class="font-bold">Donc A =</span>
+                            <span class="inline-flex items-center font-bold text-emerald-700">${renderFracObjHTML(resA)}</span>
+                        </div>
+                    </div>
+                `;
+
+                // --- Expression B = f1 × (f2 ± f3) : f4 ---
+                const exprB = `
+                    ${renderFracObjHTML(f1)} × 
+                    <span class="paren-group">
+                        <span class="paren-tall">(</span>
+                        ${renderFracObjHTML(f2)} ${opInner} ${renderFracObjHTML(f3)}
+                        <span class="paren-tall">)</span>
+                    </span> : ${renderFracObjHTML(f4)}
+                `;
+
+                const parenValB = applyInnerOp(f2, f3);
+                const mulStepB = mulFrac(f1, parenValB);
+                const resB = divFrac(mulStepB, f4);
+
+                const addSubBSteps = renderAddSubMethodSteps(f2, opInner, f3);
+                const mulBSteps = renderMultiplicationMethodSteps(f1, parenValB);
+                const divBSteps = renderMultiplicationMethodSteps(mulStepB, f4Inv);
+
+                const corrB = `
+                    <div class="space-y-3">
+                        <div class="math-expr text-base sm:text-lg text-slate-900 flex flex-wrap items-center gap-x-2">
+                            <span class="font-bold">B =</span>
+                            <span class="inline-flex items-center">${exprB}</span>
+                        </div>
+
+                        <div class="pl-3 sm:pl-4 border-l-2 border-emerald-300 space-y-2.5 text-sm sm:text-base">
+                            <div class="bg-white/85 rounded-lg p-2.5 border border-emerald-100">
+                                <p class="text-xs font-semibold uppercase tracking-wide text-emerald-800 mb-1">1. Calcul prioritaire entre parenthèses :</p>
+                                <div class="math-expr text-base text-slate-800 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                                    <span class="inline-flex items-center">${renderFracObjHTML(f2)} ${opInner} ${renderFracObjHTML(f3)}</span>
+                                    <span>=</span>
+                                    ${addSubBSteps}
+                                </div>
+                            </div>
+
+                            <div class="bg-white/85 rounded-lg p-2.5 border border-emerald-100">
+                                <p class="text-xs font-semibold uppercase tracking-wide text-emerald-800 mb-1">2. Multiplication (priorité de gauche à droite) :</p>
+                                <div class="math-expr text-base text-slate-800 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                                    <span class="inline-flex items-center">${renderFracObjHTML(f1)} × ${renderFracObjHTML(parenValB)}</span>
+                                    <span>=</span>
+                                    ${mulBSteps}
+                                </div>
+                            </div>
+
+                            <div class="bg-white/85 rounded-lg p-2.5 border border-emerald-100">
+                                <p class="text-xs font-semibold uppercase tracking-wide text-emerald-800 mb-1">3. Division finale (multiplication par l'inverse) :</p>
+                                <div class="math-expr text-base text-slate-800 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                                    <span class="inline-flex items-center">${renderFracObjHTML(mulStepB)} : ${renderFracObjHTML(f4)}</span>
+                                    <span>=</span>
+                                    <span class="inline-flex items-center text-slate-600">${renderFracObjHTML(mulStepB)} × ${renderFracObjHTML(f4Inv)}</span>
+                                    <span>=</span>
+                                    ${divBSteps}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="math-expr text-base sm:text-lg text-slate-900 flex flex-wrap items-center gap-x-2 pt-0.5">
+                            <span class="font-bold">Donc B =</span>
+                            <span class="inline-flex items-center font-bold text-emerald-700">${renderFracObjHTML(resB)}</span>
+                        </div>
+                    </div>
+                `;
+
+                return [
+                    { letter: 'A', expr: exprA, corrHTML: corrA },
+                    { letter: 'B', expr: exprB, corrHTML: corrB }
+                ];
+            }
+
+            /* =====================================================================
+               6. MISE À JOUR DE L'INTERFACE (PAR EXERCICE)
+               ===================================================================== */
+
+            function setExerciseCorrection(exoNum, visible) {
+                corrVisible[exoNum] = visible;
+                if (visible) {
+                    corrBlocks[exoNum].classList.remove('hidden');
+                    corrTexts[exoNum].textContent = 'Masquer';
+                } else {
+                    corrBlocks[exoNum].classList.add('hidden');
+                    corrTexts[exoNum].textContent = 'Correction';
+                }
+            }
+
+            function renderExo1() {
+                const exo1Items = generateExercise1();
+                setExerciseCorrection(1, false);
+
+                exo1Container.innerHTML = exo1Items.map(item => `
+                    <div class="calc-item flex items-center gap-3.5 p-4 rounded-xl bg-slate-50/70 border border-slate-200/90">
+                        <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 font-bold text-xs shrink-0">
+                            ${item.label}
+                        </span>
+                        <div class="math-expr text-lg sm:text-xl text-slate-900 flex items-center flex-wrap gap-1.5">
+                            ${item.expr} <span>=</span>
+                        </div>
+                    </div>
+                `).join('');
+
+                corrExo1Container.innerHTML = exo1Items.map(item => `
+                    <div class="calc-item flex flex-wrap items-center gap-x-3 gap-y-2 p-3.5 sm:p-4 rounded-xl bg-emerald-50/40 border border-emerald-200/80">
+                        <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs shrink-0">
+                            ${item.label}
+                        </span>
+                        <div class="math-expr text-base sm:text-lg text-slate-800 flex flex-wrap items-center gap-x-2 gap-y-2">
+                            <span class="inline-flex items-center">${item.expr}</span>
+                            <span>=</span>
+                            ${item.corr}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function renderExo2() {
+                const exo2Data = generateExercise2();
+                setExerciseCorrection(2, false);
+
+                exo2Container.innerHTML = exo2Data.statementHTML;
+                corrExo2Container.innerHTML = exo2Data.correctionHTML;
+            }
+
+            function renderExo3() {
+                const exo3Items = generateExercise3();
+                setExerciseCorrection(3, false);
+
+                exo3Container.innerHTML = exo3Items.map(item => `
+                    <div class="calc-item flex items-center gap-3.5 p-4 sm:p-5 rounded-xl bg-slate-50/70 border border-slate-200/90">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-bold text-sm shrink-0">
+                            ${item.letter}
+                        </span>
+                        <div class="math-expr text-lg sm:text-xl text-slate-900 flex items-center flex-wrap gap-1.5">
+                            <span>${item.letter} =</span> ${item.expr}
+                        </div>
+                    </div>
+                `).join('');
+
+                corrExo3Container.innerHTML = exo3Items.map(item => `
+                    <div class="calc-item p-4 rounded-xl bg-emerald-50/40 border border-emerald-200/80">
+                        ${item.corrHTML}
+                    </div>
+                `).join('');
+            }
+
+            function renderNewWorksheet() {
+                seedBadge.textContent = `Série #${randomInt(1000, 9999)}`;
+                renderExo1();
+                renderExo2();
+                renderExo3();
+            }
+
+            // Écouteur d'impression
+            btnPrint.addEventListener('click', () => window.print());
+
+            // Écouteurs individuels par exercice
+            document.getElementById('btn-new-1').addEventListener('click', renderExo1);
+            document.getElementById('btn-new-2').addEventListener('click', renderExo2);
+            document.getElementById('btn-new-3').addEventListener('click', renderExo3);
+
+            document.getElementById('btn-corr-1').addEventListener('click', () => setExerciseCorrection(1, !corrVisible[1]));
+            document.getElementById('btn-corr-2').addEventListener('click', () => setExerciseCorrection(2, !corrVisible[2]));
+            document.getElementById('btn-corr-3').addEventListener('click', () => setExerciseCorrection(3, !corrVisible[3]));
+
+            renderNewWorksheet();
+        })();
+    </script>
+</body>
+</html>
